@@ -1,6 +1,6 @@
-# Contribuire
+# Contributing
 
-- Non committare export reali (`*.zip` è ignorato): possono contenere dati aziendali. Usare solo Job di prova con dati sintetici.
-- Ogni modifica agli script deve avere un test in `tests/` (`python -m unittest discover tests`).
-- Se un'assunzione sul formato nativo viene confermata o smentita da un export reale, aggiornare `docs/LIMITI.md` e `SKILL.md`.
-- Segnalare nelle issue: versione esatta dello Studio, versione Java, componenti usati, opzioni di export.
+- Do not commit real exports (`*.zip` is ignored): they may contain company data. Use only test Jobs with synthetic data.
+- Every change to the scripts needs a test in `tests/` (`python -m unittest discover tests`).
+- If a real export confirms or contradicts an assumption about the native format, update `docs/LIMITS.md` and the guides in `references/`.
+- In issues, state: exact Studio version, Java version, components used, export options.

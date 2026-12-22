@@ -1,49 +1,92 @@
 # talend-pipeline-skill
 
-Skill per Claude Code che guida la creazione di Job/pipeline **Talend Open Studio** (target: Big Data 8.0.1) generando pacchetti importabili con *Import Items* a partire da un **export di riferimento** dello Studio.
+Guides and scripts to create, clean up, tidy and document pipelines for **Talend Open Studio for Big Data 8.0.1**.
 
-> **Stato: sperimentale.** Il formato nativo `.item`/`.properties` è assunto, non verificato su un export reale. Un risultato è valido solo dopo import, apertura grafica, compilazione ed esecuzione nello Studio. Vedi [docs/LIMITI.md](docs/LIMITI.md).
+![Job arranged in zones](docs/layout-example.svg)
 
-## Contenuto
-| Percorso | Descrizione |
-|---|---|
-| `skills/talend-pipeline/SKILL.md` | La skill: flusso in 8 passi e regole |
-| `skills/talend-pipeline/scripts/clone_job.py` | Clona un Job da uno ZIP di Export Items (rinomina, rigenera id) |
-| `skills/talend-pipeline/scripts/check_package.py` | Controllo statico del pacchetto |
-| `skills/talend-pipeline/assets/` | Routine Java `JobValidation` e CSV di esempio |
-| `examples/` | CSV di prova (campione e casi limite) con risultati attesi |
-| `tests/` | Test Python (script) e Java (logica) |
+## What it does
 
-## Installazione
-Copia la cartella della skill:
+| Feature | Result | Guide |
+|---|---|---|
+| **Creation** | Jobs with consistent structure, names and error handling, starting from a reference export | [creation.md](skills/talend-pipeline/references/creation.md) |
+| **Review and clean-up** | Report on Jobs, folders and connections, with a fix for each problem | [review.md](skills/talend-pipeline/references/review.md) |
+| **Layout** | Components aligned and split into labelled zones: connection, input, transform, filter, output, control, closing | [layout.md](skills/talend-pipeline/references/layout.md) |
+| **Documentation** | Document with diagram, components, schemas, `tMap` rules and functions used | [documentation.md](skills/talend-pipeline/references/documentation.md) |
+
+## Requirements
+
+- Talend Open Studio for Big Data 8.0.1
+- Python 3.8 or later, no extra libraries
+- Java 8 or later, only for the tests of the sample routine
+
+## Installation
 
 ```sh
-cp -r skills/talend-pipeline ~/.claude/skills/        # globale
-cp -r skills/talend-pipeline <progetto>/.claude/skills/  # per progetto
+git clone https://github.com/AleScarpyyyy/talend-pipeline-skill.git
+cd talend-pipeline-skill
 ```
 
-## Uso rapido
-1. Esporta da Talend (Export Items) un Job minimo di riferimento con dati sintetici.
-2. Clona e rinomina:
-   ```sh
-   python skills/talend-pipeline/scripts/clone_job.py rif.zip --old NOME_RIF --new NOME_NUOVO --out nuovo.zip
-   ```
-3. Controllo statico:
-   ```sh
-   python skills/talend-pipeline/scripts/check_package.py nuovo.zip rif.zip
-   ```
-4. Importa `nuovo.zip` nello Studio in un progetto vuoto e completa la validazione (vedi SKILL.md, passi 7-8).
+The scripts work straight from the command line. To use it as a skill, copy `skills/talend-pipeline` into your tool's skills folder: the entry point is `SKILL.md`.
 
-Requisiti: Python 3.8+, Java 8+ (solo per i test della routine).
+## Quick start
 
-## Test
+1. In the Studio: right-click the Job, **Export Items**, ZIP archive.
+2. From the repository folder:
+
+   ```sh
+   cd skills/talend-pipeline
+   python scripts/review_job.py   export.zip --out review.md
+   python scripts/layout_job.py   export.zip --out tidy.zip --svg previews
+   python scripts/document_job.py export.zip --out documents
+   ```
+
+3. Read `review.md` and open the SVG previews in a browser.
+4. Import `tidy.zip` into an **empty project**, open the Job and run it. Only then import it into the real project.
+
+The scripts never modify the source file. Zone notes are in English; add `--lang it` to `layout_job.py` for Italian.
+
+### Create a Job from a reference
+
+```sh
+python scripts/clone_job.py reference.zip --old REF_NAME --new NEW_NAME --out new.zip
+python scripts/check_package.py new.zip reference.zip
+```
+
+## Contents
+
+```
+skills/talend-pipeline/
+  SKILL.md                   entry point and general rules
+  references/                the four guides
+  scripts/
+    review_job.py            review
+    layout_job.py            arrangement and zones
+    document_job.py          documentation
+    clone_job.py             copy of a Job with new identifiers
+    check_package.py         check of the package to import
+    talend_item.py           .item file reader shared by the scripts
+  assets/                    sample Java routine and CSV files
+examples/                    test CSV files with expected results
+tests/                       Python and Java tests
+docs/LIMITS.md               what is verified and what is not
+```
+
+## Status
+
+Reading, review, layout and documentation have been tried on real 8.0.1 Jobs. Importing the generated files into the Studio has not been verified yet: see [docs/LIMITS.md](docs/LIMITS.md).
+
+## Tests
+
 ```sh
 python -m unittest discover tests
 sh tests/java/run_java_tests.sh
 ```
 
-## Sicurezza
-Non committare export reali (possono contenere metadati o credenziali). `.gitignore` esclude `*.zip`.
+## Security
 
-## Licenza
-MIT – vedi [LICENSE](LICENSE). Talend è un marchio dei rispettivi titolari; il progetto non è affiliato.
+- Do not publish real exports: they may contain credentials and metadata. `.gitignore` excludes `*.zip` files.
+- Reports and documents hide passwords, but read them again before sharing.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Talend is a trademark of its respective owners; this project is not affiliated with it.

@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 out/
 *.class
-# Export reali dello Studio: possono contenere metadati aziendali
+# Real Studio exports: may contain company metadata
 *.zip
 .env

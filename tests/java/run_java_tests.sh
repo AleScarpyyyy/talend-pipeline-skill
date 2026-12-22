@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verifica la logica di JobValidation su campione e casi limite. Esegui dalla radice del repo.
+# Checks the JobValidation logic on the sample and edge cases. Run from the repository root.
 set -e
 mkdir -p out/routines
 cp tests/java/JobValidation.java out/routines/

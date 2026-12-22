@@ -1,10 +1,10 @@
 package routines;
 
 /**
- * Routine per POC_GENERAZIONE_JOB_CSV v0.1.
- * Un solo motivo di scarto per record, con precedenza:
+ * Example validation routine.
+ * One reject reason per record, in this order of precedence:
  * EMPTY_ARTICLE_CODE, INVALID_QUANTITY, INVALID_UNIT_PRICE, AMOUNT_OVERFLOW.
- * Compatibile Java 8 (Talend 8.0.1).
+ * Compatible with Java 8 (Talend 8.0.1).
  */
 public class JobValidation {
 
@@ -12,7 +12,7 @@ public class JobValidation {
         return raw == null ? "" : raw.trim().toUpperCase(java.util.Locale.ROOT);
     }
 
-    /** Intero a 64 bit da stringa; null se vuota, non numerica o fuori intervallo. */
+    /** 64-bit integer from a string; null if empty, not numeric or out of range. */
     public static Long parseLong(String raw) {
         if (raw == null) return null;
         String s = raw.trim();
@@ -20,7 +20,7 @@ public class JobValidation {
         try { return Long.valueOf(s); } catch (NumberFormatException e) { return null; }
     }
 
-    /** null se il record e' valido, altrimenti il motivo di scarto. */
+    /** null if the record is valid, otherwise the reject reason. */
     public static String rejectReason(String code, String qty, String price) {
         if (normalizeCode(code).isEmpty()) return "EMPTY_ARTICLE_CODE";
         Long q = parseLong(qty);
@@ -31,7 +31,7 @@ public class JobValidation {
         return null;
     }
 
-    /** Da chiamare solo se rejectReason(...) == null. */
+    /** Call only if rejectReason(...) == null. */
     public static long amountCents(String qty, String price) {
         return Math.multiplyExact(parseLong(qty), parseLong(price));
     }

@@ -1,7 +1,7 @@
 import routines.JobValidation;
 import java.nio.file.*; import java.util.*;
 
-/** Riferimento eseguibile della logica: stessa semantica attesa dal Job. */
+/** Runnable reference of the logic: same behaviour expected from the Job. */
 public class RefRunner {
     public static void main(String[] a) throws Exception {
         List<String> in = Files.readAllLines(Paths.get(a[0]), java.nio.charset.StandardCharsets.UTF_8);
