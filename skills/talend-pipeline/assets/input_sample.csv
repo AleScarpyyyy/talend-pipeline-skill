@@ -1,0 +1,6 @@
+article_code;quantity;unit_price_cents
+ a001 ;2;1250
+A002;3;400
+A003;0;900
+A004;-1;500
+A005;1;0

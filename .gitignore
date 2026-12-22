@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/
+*.class
+# Export reali dello Studio: possono contenere metadati aziendali
+*.zip
+.env

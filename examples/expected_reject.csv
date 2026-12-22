@@ -1,0 +1,3 @@
+article_code_raw;quantity_raw;unit_price_cents_raw;reject_reason
+A003;0;900;INVALID_QUANTITY
+A004;-1;500;INVALID_QUANTITY
